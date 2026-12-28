@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-28T16:07:51.191Z",
+  "updatedAt": "2026-12-28T16:10:34.961Z",
   "sections": [
     {
       "id": "pajamas",
@@ -358,6 +358,38 @@
             "img/p-my7gxzz9-my7gyanb-2.jpg",
             "img/p-my7gxzz9-my7gyav0-3.jpg",
             "img/p-my7gxzz9-my7gyb32-4.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-my7h17fx",
+      "ar": "بيجامة تركي أزرق ملكي",
+      "tag": "",
+      "section": "pajamas",
+      "price": 650,
+      "soldOut": false,
+      "desc": "موديل باللون الكحلي الملكي  الساحر ✨ بقصة شيك اوي من الصدر وحمالات وسط كلوش بحزام من الضهر لتجسيم البلوزه وبنطلون برنت سليم بنفس لون البلوزه \n\nالخامه 💭البلوزه هايدي تركي مستورد وشين والبنطلون هايدي مستورد مطبوع وشين",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-my7h17fx-my7h1mg8-4.jpg",
+            "img/p-my7h17fx-my7h1llm-0.jpg",
+            "img/p-my7h17fx-my7h1lva-1.jpg",
+            "img/p-my7h17fx-my7h1m1y-2.jpg",
+            "img/p-my7h17fx-my7h1ma1-3.jpg",
+            "img/p-my7h17fx-my7h1mpp-5.jpg"
           ]
         }
       ]
