@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-28T14:24:02.413Z",
+  "updatedAt": "2026-12-28T14:35:42.641Z",
   "sections": [
     {
       "id": "pajamas",
@@ -187,6 +187,36 @@
             "img/buttons-polar-beige-red-1.jpg",
             "img/buttons-polar-beige-red-2.jpg",
             "img/buttons-polar-beige-red-3.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-my7dml5s",
+      "ar": "بيجامه برنت فيونكات",
+      "tag": "",
+      "section": "pajamas",
+      "price": 700,
+      "soldOut": false,
+      "desc": "رُقي واختلاف وتميز رهيييب اللهم بارك البرنتين قيمين وشيك اوي اوي متنفذين على خامه هايدي مستورد فخمممممه جدا طبعا مبطنه من جوا الخامه تبارك الرحمن عندنا مميزين طبعا بيها من السيزون الي فات شيك جداً حقيقي لو داخله على ولاده دي أشيك حاجه هتلبسيها مننا ..! 🥹🎀",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-my7dml5s-my7dmui4-0.jpg",
+            "img/p-my7dml5s-my7dmuoz-1.jpg",
+            "img/p-my7dml5s-my7dmuvz-2.jpg",
+            "img/p-my7dml5s-my7dmv29-3.jpg"
           ]
         }
       ]
