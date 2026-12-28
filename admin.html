@@ -395,10 +395,22 @@ async function ghPutFile(path, contentB64, message, fileSha) {
   return r;
 }
 
+async function ghGetRepo() {
+  const r = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}`, { headers: headers(), cache: "no-store" });
+  return { ok: r.ok, status: r.status };
+}
+function loginError(status) {
+  if (status === 401) return "التوكن غلط أو منتهي — اعمل توكن جديد";
+  if (status === 403) return "التوكن مش عنده صلاحية على الريبو";
+  if (status === 404) return "مفيش ريبو بالاسم ده على الحساب — راجع اسم المستخدم واسم الريبو";
+  return "مش قادر أوصل لـ GitHub (HTTP " + status + ")";
+}
+
 /* ---------- تحميل البيانات ---------- */
 async function loadData() {
   const out = await ghGetFile(DATA_PATH);
   if (out.missing) {
+    toast("ملف المنتجات مش موجود في الريبو — أول حفظ هيعمله", true);
     data = {
       brand: "ليل", currency: "ج.م", updatedAt: new Date().toISOString(),
       sections: [
@@ -430,6 +442,8 @@ $("loginForm").addEventListener("submit", async (e) => {
   $("loginBtn").disabled = true;
   busy(true, "بنتأكد من البيانات…");
   try {
+    const rp = await ghGetRepo();
+    if (!rp.ok) { toast(loginError(rp.status), true); return; }
     await loadData();
     localStorage.setItem(LS, JSON.stringify(cfg));
     busy(false);
@@ -791,6 +805,8 @@ $("logoutBtn").onclick = () => {
     try {
       cfg = JSON.parse(saved);
       busy(true, "بنفتح اللوحة…");
+      const rp = await ghGetRepo();
+      if (!rp.ok) throw new Error("REPO:" + loginError(rp.status));
       await loadData();
       busy(false);
       show("products");
@@ -798,12 +814,15 @@ $("logoutBtn").onclick = () => {
       return;
     } catch (err) {
       busy(false);
+      const msg = String((err && err.message) || "");
       cfg = null;
       localStorage.removeItem(LS);
+      show("login");
+      toast(msg.startsWith("REPO:") ? msg.slice(5) : "محتاج تدخل تاني — التوكن أو الريبو اتغير", true);
+      return;
     }
   }
   show("login");
-  if (saved) toast("محتاج تدخل تاني — التوكن أو الريبو اتغير", true);
 })();
 </script>
 </body>
