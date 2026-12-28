@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-28T16:15:45.334Z",
+  "updatedAt": "2026-12-28T16:17:41.651Z",
   "sections": [
     {
       "id": "pajamas",
@@ -452,6 +452,35 @@
             "img/p-my7h9326-my7h981w-1.jpg",
             "img/p-my7h9326-my7h989y-2.jpg",
             "img/p-my7h9326-my7h98ix-3.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-my7hbupt",
+      "ar": "مج بسكوتة",
+      "tag": "",
+      "section": "pajamas",
+      "price": 470,
+      "soldOut": false,
+      "desc": "شكل مجسم مش مج عادي \nطباعه\nبغطا بسكوته خطييييير اوي",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-my7hbupt-my7hca4m-0.jpg",
+            "img/p-my7hbupt-my7hcab3-1.jpg",
+            "img/p-my7hbupt-my7hcai9-2.jpg"
           ]
         }
       ]
