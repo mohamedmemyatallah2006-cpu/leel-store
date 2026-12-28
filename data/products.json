@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-28T16:17:41.651Z",
+  "updatedAt": "2026-12-28T16:19:35.632Z",
   "sections": [
     {
       "id": "pajamas",
@@ -481,6 +481,35 @@
             "img/p-my7hbupt-my7hca4m-0.jpg",
             "img/p-my7hbupt-my7hcab3-1.jpg",
             "img/p-my7hbupt-my7hcai9-2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-my7hdzkf",
+      "ar": "فوت وير الكابلز",
+      "tag": "",
+      "section": "pajamas",
+      "price": 500,
+      "soldOut": false,
+      "desc": "بالكابلزززززز د هتعملي ماتششششي انتي وجوزك او خطيبك بجد بجد احلى هديه تتقدم بالكابلزززز المفضل لينا 🙈",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-my7hdzkf-my7he3cr-0.jpg",
+            "img/p-my7hdzkf-my7hetpr-0.jpg",
+            "img/p-my7hdzkf-my7hetv3-1.jpg"
           ]
         }
       ]
