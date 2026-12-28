@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-28T16:23:29.098Z",
+  "updatedAt": "2026-12-28T16:26:55.602Z",
   "sections": [
     {
       "id": "pajamas",
@@ -572,6 +572,56 @@
             "img/p-my7hjqxn-my7hk1su-2.jpg",
             "img/p-my7hjqxn-my7hk1z0-3.jpg",
             "img/p-my7hjqxn-my7hk258-4.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-my7hm5zb",
+      "ar": "فوت وير",
+      "tag": "",
+      "section": "mugs",
+      "price": 500,
+      "soldOut": false,
+      "desc": "٣ ألوان قمررررررر \n\nبينك .. بيج .. اسود .. \n\nمن سليبر كيتيي بتفاصيل تجنن\nمستورد عالي جدا",
+      "specs": [
+        [
+          "المقاس",
+          "37-41"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-my7hm5zb-my7hmd8u-0.jpg",
+            "img/p-my7hm5zb-my7hmdhf-1.jpg",
+            "img/p-my7hm5zb-my7hmdok-2.jpg",
+            "img/p-my7hm5zb-my7hmdxu-3.jpg",
+            "img/p-my7hm5zb-my7hme51-4.jpg"
+          ]
+        },
+        {
+          "name": "بينك",
+          "images": []
+        },
+        {
+          "name": "بيج",
+          "images": []
+        },
+        {
+          "name": "أسود",
+          "images": [
+            "img/p-my7hm5zb-my7hovdk-0.jpg",
+            "img/p-my7hm5zb-my7hovki-1.jpg",
+            "img/p-my7hm5zb-my7hovra-2.jpg",
+            "img/p-my7hm5zb-my7hovzl-3.jpg",
+            "img/p-my7hm5zb-my7how80-4.jpg",
+            "img/p-my7hm5zb-my7howgc-5.jpg"
           ]
         }
       ]
