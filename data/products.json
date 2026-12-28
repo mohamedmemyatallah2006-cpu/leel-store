@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-28T14:38:53.570Z",
+  "updatedAt": "2026-12-28T14:42:36.647Z",
   "sections": [
     {
       "id": "pajamas",
@@ -249,6 +249,51 @@
             "img/p-my7dqulc-my7dr3gg-3.jpg",
             "img/p-my7dqulc-my7dr3ni-4.jpg"
           ]
+        }
+      ]
+    },
+    {
+      "id": "p-my7dv0re",
+      "ar": "بيجامة العرائس فرو أرنب",
+      "tag": "",
+      "section": "pajamas",
+      "price": 860,
+      "soldOut": false,
+      "desc": "الايجوووو الي هيمتلكك لما تلبسيها 😉مفيش حد هيكووون قدك بقى الي تخيلي بجامه فرو أرنب مضلع كثيف خروج أصلا لوحده وتوب كورسيه رهيب وبنطلون بقصه شارلستووووون خطيره اوي",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-my7dv0re-my7dvefh-1.jpg",
+            "img/p-my7dv0re-my7dve9n-0.jpg",
+            "img/p-my7dv0re-my7dvelq-2.jpg",
+            "img/p-my7dv0re-my7dvesu-3.jpg",
+            "img/p-my7dv0re-my7dvf1w-4.jpg",
+            "img/p-my7dv0re-my7dvfc6-5.jpg",
+            "img/p-my7dv0re-my7dvflt-6.jpg"
+          ]
+        },
+        {
+          "name": "أحمر",
+          "images": []
+        },
+        {
+          "name": "بيرجاندي",
+          "images": []
+        },
+        {
+          "name": "أسود",
+          "images": []
         }
       ]
     }
