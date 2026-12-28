@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-28T14:46:32.130Z",
+  "updatedAt": "2026-12-28T16:07:51.191Z",
   "sections": [
     {
       "id": "pajamas",
@@ -327,6 +327,37 @@
             "img/p-my7e04w5-my7e1dkq-5.jpg",
             "img/p-my7e04w5-my7e1dz0-6.jpg",
             "img/p-my7e04w5-my7e1ed3-7.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-my7gxzz9",
+      "ar": "بيجامة تركي",
+      "tag": "",
+      "section": "pajamas",
+      "price": 650,
+      "soldOut": false,
+      "desc": "موديل باللون الزيتي الملكي بتفاصيل ساحره حقيقي تجسيم ف الوسط زراير لون بلون قصة البلوزه أتحداكم بجد لو شوفتوها ف مكان قبل كده وبنطلون سليم فلوري من نفس لون البلوزه \nالخامه 💭البلوزه هايدي تركي مستورد وشين \nالبنطلون هايدي مستورد مطبوع وشين",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-my7gxzz9-my7gyabc-0.jpg",
+            "img/p-my7gxzz9-my7gyai8-1.jpg",
+            "img/p-my7gxzz9-my7gyanb-2.jpg",
+            "img/p-my7gxzz9-my7gyav0-3.jpg",
+            "img/p-my7gxzz9-my7gyb32-4.jpg"
           ]
         }
       ]
