@@ -1,0 +1,195 @@
+{
+  "brand": "ليل",
+  "currency": "ج.م",
+  "updatedAt": "2026-12-28T13:30:47.308Z",
+  "sections": [
+    {
+      "id": "pajamas",
+      "ar": "بيجامات",
+      "sub": "أطقم وبيجامات البيت",
+      "en": "PAJAMAS"
+    },
+    {
+      "id": "lingerie",
+      "ar": "لانجيري",
+      "sub": "قطع ناعمة للبيت",
+      "en": "LINGERIE"
+    },
+    {
+      "id": "mugs",
+      "ar": "مجات وفوت وير",
+      "sub": "مجات وشبشب وحاجات البيت",
+      "en": "MUGS & FOOTWEAR"
+    }
+  ],
+  "products": [
+    {
+      "id": "bow-check",
+      "ar": "بيجامة فيونكة كاروهات",
+      "tag": "كاروهات",
+      "section": "pajamas",
+      "price": 600,
+      "soldOut": false,
+      "desc": "قطعتين: بلوزة شين مستورد مطرزة بفيونكة كبيرة، وبنطلون كاروهات واسع. ناعمة ودافية للبيت.",
+      "specs": [
+        [
+          "القطع",
+          "بلوزة + بنطلون"
+        ],
+        [
+          "الخامة",
+          "شين مستورد مطرز · بنطلون هايدي مطبوع"
+        ],
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "كريمي",
+          "images": [
+            "img/bow-check-cream-1.jpg",
+            "img/bow-check-cream-2.jpg"
+          ]
+        },
+        {
+          "name": "نبيتي",
+          "images": [
+            "img/bow-check-wine-1.jpg",
+            "img/bow-check-wine-2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bow-embroidered",
+      "ar": "بيجامة فيونكة تطريز",
+      "tag": "تطريز",
+      "section": "pajamas",
+      "price": 620,
+      "soldOut": false,
+      "desc": "بلوزة شين مستورد مطرزة بفيونكة كبيرة، وبنطلون بولار مطبوع ببرنت فيونكات. متوفرة بثلاث ألوان.",
+      "specs": [
+        [
+          "القطع",
+          "بلوزة + بنطلون"
+        ],
+        [
+          "الخامة",
+          "شين مطرز · بولار مطبوع"
+        ],
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "أصفر بودر",
+          "images": [
+            "img/bow-embroidered-butter-1.jpg"
+          ]
+        },
+        {
+          "name": "فلوري بينك",
+          "images": [
+            "img/bow-embroidered-pink-1.jpg",
+            "img/bow-embroidered-pink-2.jpg",
+            "img/bow-embroidered-pink-3.jpg"
+          ]
+        },
+        {
+          "name": "برنت فيونكات",
+          "images": [
+            "img/bow-embroidered-bows-1.jpg",
+            "img/bow-embroidered-bows-2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buttons-haidi",
+      "ar": "بيجامة بزراير هايدي",
+      "tag": "هايدي",
+      "section": "pajamas",
+      "price": 660,
+      "soldOut": true,
+      "desc": "بيجامة بزراير من الهايدي المستورد — قميص بأزرار وبنطلون واسع، ببرنت مستورد على شين تقيل.",
+      "specs": [
+        [
+          "القطع",
+          "قميص + بنطلون"
+        ],
+        [
+          "الخامة",
+          "هايدي مستورد · شين تقيل"
+        ],
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "بيج / كحلي",
+          "images": [
+            "img/buttons-haidi-beige-navy-1.jpg",
+            "img/buttons-haidi-beige-navy-2.jpg",
+            "img/buttons-haidi-beige-navy-3.jpg",
+            "img/buttons-haidi-beige-navy-4.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buttons-polar",
+      "ar": "بيجامة بزراير بولار",
+      "tag": "بولار",
+      "section": "pajamas",
+      "price": 660,
+      "soldOut": false,
+      "desc": "بيجامة بزراير من البولار المستورد التقيل، ببرنت بيج وفيونكات حمرا. دافية وخفيفة على الجسم.",
+      "specs": [
+        [
+          "القطع",
+          "قميص + بنطلون"
+        ],
+        [
+          "الخامة",
+          "بولار مستورد · شين تقيل"
+        ],
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "بيج بفيونكات حمرا",
+          "images": [
+            "img/buttons-polar-beige-red-1.jpg",
+            "img/buttons-polar-beige-red-2.jpg",
+            "img/buttons-polar-beige-red-3.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}

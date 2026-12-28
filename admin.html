@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة تحكم ليل</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF3F1; --band:#FDF3F4; --card:#FFFCFB; --ink:#33202A;
+  --muted:#8E7C82; --soft:#A08C92; --line:#EFDDE2;
+  --burgundy:#673445; --burgundy-deep:#512535; --pink:#E6B6C4; --gold:#C08E86;
+  --ok:#2F7D5B; --okbg:#EAF5EF; --warn:#B4472F; --warnbg:#FDF0EC;
+  --display:"Amiri",Georgia,serif;
+  --ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ar);font-weight:300;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font-family:inherit;letter-spacing:normal;cursor:pointer}
+img{display:block;max-width:100%}
+a{color:var(--burgundy)}
+
+/* شاشات */
+.scr{display:none}
+.scr.on{display:block}
+
+/* ===== الدخول ===== */
+#login{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:26px 22px 40px;background:linear-gradient(180deg,var(--band),var(--paper) 45%)}
+#login.on{display:flex}
+.medal{position:relative;width:104px;height:104px;margin-bottom:14px}
+.medal img{width:100%;height:100%;border-radius:50%;box-shadow:0 18px 34px -22px rgba(103,52,69,.6),0 0 0 1px rgba(192,142,134,.5)}
+.medal::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--line);border-style:dashed}
+.brand-nm{font-family:var(--display);font-size:30px;color:var(--burgundy);line-height:1}
+.brand-lb{font-size:9px;letter-spacing:.34em;color:var(--gold);margin-top:6px}
+.login-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 18px;margin-top:22px;box-shadow:0 24px 50px -40px rgba(103,52,69,.6)}
+.login-card h2{font-family:var(--display);font-weight:400;font-size:19px;margin:0 0 4px;color:var(--burgundy)}
+.login-card .sub{font-size:10.5px;color:var(--soft);margin:0 0 16px;line-height:1.8}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;color:#5F4A52;margin-bottom:6px}
+.field input,.field textarea,.field select{
+  width:100%;border:1px solid #F0DEE4;background:#fff;padding:12px 13px;font-size:13.5px;color:var(--ink);
+  border-radius:10px;outline:none;transition:.18s;font-family:var(--ar)
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(230,182,196,.25)}
+.field .hint{font-size:9.5px;color:var(--soft);margin-top:5px;line-height:1.7}
+.btn-main{
+  width:100%;height:48px;background:var(--burgundy);color:#FDF3F4;border:0;border-radius:11px;
+  font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s
+}
+.btn-main:hover{background:var(--burgundy-deep)}
+.btn-main:disabled{background:#E7D9DE;color:#9C868D}
+.btn-ghost{background:none;border:1px dashed #F0DEE4;color:#7C6A70;font-size:11.5px;padding:11px;border-radius:10px;width:100%}
+.login-foot{font-size:9.5px;color:var(--soft);text-align:center;margin-top:14px;line-height:1.9}
+
+/* ===== الهيدر ===== */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,243,241,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 16px 12px}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-family:var(--display);font-weight:400;font-size:24px;margin:0;color:var(--burgundy)}
+.top .cnt{font-size:9.5px;color:var(--soft);margin-top:3px}
+.pill-new{background:var(--burgundy);color:#FDF3F4;border:0;border-radius:20px;height:36px;padding:0 15px;font-size:11.5px;display:flex;align-items:center;gap:6px}
+.pill-new:hover{background:var(--burgundy-deep)}
+.search{margin-top:11px;position:relative}
+.search input{width:100%;height:40px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:0 38px 0 12px;font-size:12.5px;font-family:var(--ar);outline:none;color:var(--ink)}
+.search svg{position:absolute;top:11px;right:12px;width:17px;height:17px;stroke:#B9A6AC;fill:none;stroke-width:1.7}
+.chips{display:flex;gap:7px;margin-top:11px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:31px;padding:0 13px;border:1px solid var(--line);background:#fff;border-radius:20px;font-size:11px;color:#6D5A61}
+.chip.on{background:var(--burgundy);color:#FDF3F4;border-color:var(--burgundy)}
+
+/* ===== قائمة المنتجات ===== */
+.list{padding:12px 14px 90px;display:flex;flex-direction:column;gap:10px}
+.prow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:11px;align-items:center;box-shadow:0 12px 24px -24px rgba(103,52,69,.5)}
+.prow .th{width:64px;height:82px;border-radius:9px;overflow:hidden;background:#F3E7EA;flex:0 0 64px}
+.prow .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.prow .info{flex:1;min-width:0}
+.prow .nm{font-size:12.5px;font-weight:500;line-height:1.5;color:var(--ink)}
+.prow .pr{font-size:11.5px;color:var(--burgundy);margin-top:2px;direction:ltr;text-align:right}
+.prow .meta{font-size:9.5px;color:var(--soft);margin-top:3px}
+.status{display:inline-block;font-size:9px;padding:3px 9px;border-radius:20px;margin-top:5px}
+.status.live{background:var(--okbg);color:var(--ok)}
+.status.out{background:var(--warnbg);color:var(--warn)}
+.acts{display:flex;flex-direction:column;gap:6px}
+.ib{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.ib svg{width:15px;height:15px;stroke:#6D5A61;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib.del svg{stroke:#B4472F}
+.addrow{border:1px dashed #E3CBD3;border-radius:14px;padding:14px;text-align:center;color:var(--soft);font-size:11.5px;background:transparent}
+.empty-list{padding:40px 20px;text-align:center;color:var(--soft);font-size:12px;line-height:2}
+
+/* ===== شريط سفلي ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(253,243,244,.98);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:var(--soft)}
+.tabbar button svg{width:19px;height:19px;stroke:#B9A6AC;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--burgundy)}
+.tabbar button.on svg{stroke:var(--burgundy)}
+
+/* ===== محرر المنتج ===== */
+#editor{padding-bottom:150px}
+.ehead{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(250,243,241,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ehead h2{font-family:var(--display);font-weight:400;font-size:19px;margin:0;color:var(--burgundy);flex:1}
+.ehead .back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#7C6A70;font-size:15px;line-height:1;padding:0}
+.ebody{padding:16px 16px 26px}
+.sec-t{font-size:11px;color:var(--soft);margin:0 0 8px}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}
+.imgbox{position:relative;border-radius:11px;overflow:hidden;background:#F3E7EA;aspect-ratio:3/4;border:1px solid var(--line)}
+.imgbox img{width:100%;height:100%;object-fit:cover;object-position:top}
+.imgbox .star{position:absolute;top:5px;inset-inline-end:5px;background:rgba(103,52,69,.9);color:#FDF3F4;font-size:8.5px;padding:3px 7px;border-radius:20px;border:0}
+.imgbox .star.set{background:rgba(255,255,255,.9);color:var(--burgundy);font-size:7.5px;padding:3px 6px}
+.imgbox .rm{position:absolute;top:5px;inset-inline-start:5px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);border:0;font-size:11px;line-height:1;color:#B4472F;padding:0}
+.imgbox.add{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px dashed #E3CBD3;background:transparent;color:var(--soft);font-size:10px;cursor:pointer}
+.imgbox.add b{font-size:18px;font-weight:300;color:var(--gold)}
+.imgbox.main{border-color:var(--burgundy);box-shadow:0 0 0 1px var(--burgundy)}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:11.5px;color:#5F4A52;margin-bottom:6px}
+.fld input,.fld textarea,.fld select{width:100%;border:1px solid #F0DEE4;background:#fff;padding:12px 13px;font-size:13px;color:var(--ink);border-radius:10px;outline:none;font-family:var(--ar)}
+.fld input:focus,.fld textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(230,182,196,.25)}
+.fld textarea{min-height:84px;resize:vertical;line-height:1.9}
+.fld .hint{font-size:9.5px;color:var(--soft);margin-top:5px}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chips .chip .x{margin-inline-start:5px;opacity:.7}
+.chip.dash{border-style:dashed;color:var(--gold)}
+.newcolor{display:flex;gap:7px;margin-top:8px}
+.newcolor input{flex:1;height:36px;border:1px solid var(--line);border-radius:10px;padding:0 11px;font-size:12px;font-family:var(--ar);background:#fff;outline:none}
+.newcolor button{height:36px;padding:0 14px;border-radius:10px;border:0;background:var(--burgundy);color:#FDF3F4;font-size:11.5px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.switch .t{font-size:12.5px;color:var(--ink)}
+.switch .s{font-size:9.5px;color:var(--soft);margin-top:3px}
+.sw{width:46px;height:27px;border-radius:20px;background:#E7D9DE;border:0;position:relative;flex:0 0 46px;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.sw.on{background:var(--burgundy)}
+.sw.on::after{inset-inline-start:22px}
+.ebar{position:fixed;left:0;right:0;bottom:0;z-index:22;background:rgba(250,243,241,.98);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:11px 14px calc(11px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.ebar .save{flex:1;height:46px;background:var(--burgundy);color:#FDF3F4;border:0;border-radius:11px;font-size:13.5px}
+.ebar .save:disabled{background:#E7D9DE;color:#9C868D}
+.ebar .del{width:46px;height:46px;border-radius:11px;border:1px solid #F0DEE4;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.ebar .del svg{width:17px;height:17px;stroke:#B4472F;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== إعدادات ===== */
+#settings{padding:16px 16px 90px}
+.setcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.setcard h3{font-family:var(--display);font-weight:400;font-size:17px;margin:0 0 10px;color:var(--burgundy)}
+.setcard .kv{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid #F6E7EA}
+.setcard .kv:last-child{border-bottom:0}
+.setcard .kv span:first-child{color:var(--soft);font-size:11px}
+.setcard p{font-size:10.5px;color:var(--soft);line-height:1.9;margin:8px 0 0}
+
+/* ===== توست + سبينر ===== */
+.toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-16px);z-index:90;background:var(--burgundy);color:#FDF3F4;font-size:12px;padding:11px 18px;border-radius:11px;opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center;line-height:1.7;box-shadow:0 14px 30px -18px rgba(51,32,42,.6)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#8E2F22}
+.busy{position:fixed;inset:0;background:rgba(250,243,241,.72);backdrop-filter:blur(2px);z-index:95;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.busy.on{display:flex}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--burgundy);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.busy .t{font-size:11.5px;color:#6D5A61}
+@media(min-width:760px){
+  .list{padding:16px 20px 90px;max-width:760px;margin:0 auto}
+  .ebody{max-width:620px;margin:0 auto}
+  .imgs{grid-template-columns:repeat(4,1fr)}
+  .top{padding:16px 20px 12px}
+  .top .row,.chips,.search{max-width:760px;margin-inline:auto}
+  .search{margin-top:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== الدخول ===================== -->
+<section id="login" class="scr on">
+  <div class="medal"><img src="img/logo.png" alt="ليل"></div>
+  <div class="brand-nm">ليل</div>
+  <div class="brand-lb">LEEL · ADMIN</div>
+
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <h2>دخول لوحة التحكم</h2>
+    <p class="sub">الدخول بحساب GitHub بتاعك — كل تعديل بيتحفظ على الموقع نفسه اللي العملاء بيفتحوه.</p>
+
+    <div class="fld">
+      <label>اسم المستخدم على GitHub</label>
+      <input id="inOwner" type="text" placeholder="mohamedatallah" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="fld">
+      <label>اسم الريبو</label>
+      <input id="inRepo" type="text" placeholder="leel-store" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="fld">
+      <label>التوكن (Token)</label>
+      <input id="inToken" type="password" placeholder="github_pat_..." dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="hint">التوكن بيتخزن على جهازك بس ومش بيتبعت لأي حد تاني.</div>
+    </div>
+
+    <button class="btn-main" id="loginBtn" type="submit">دخول للوحة</button>
+    <div class="login-foot">لو مش عامل الريبو والتوكن لسه — اتبع خطوات الإعداد اللي وصلتلك.</div>
+  </form>
+</section>
+
+<!-- ===================== قائمة المنتجات ===================== -->
+<section id="products" class="scr">
+  <div class="top">
+    <div class="row">
+      <div>
+        <h1>المنتجات</h1>
+        <div class="cnt" id="listCount">—</div>
+      </div>
+      <button class="pill-new" id="newBtn">+ منتج جديد</button>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchIn" type="text" placeholder="دوّر على منتج بالاسم...">
+    </div>
+    <div class="chips" id="filterChips">
+      <button class="chip on" data-f="all">الكل</button>
+      <button class="chip" data-f="live">ظاهر في الموقع</button>
+      <button class="chip" data-f="out">نفاذ الكمية</button>
+    </div>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<!-- ===================== المحرر ===================== -->
+<section id="editor" class="scr">
+  <div class="ehead">
+    <button class="back" id="backBtn" aria-label="رجوع">›</button>
+    <h2 id="edTitle">إضافة منتج</h2>
+  </div>
+  <div class="ebody">
+    <p class="sec-t">صور المنتج — أول صورة هي الرئيسية</p>
+    <div class="imgs" id="imgGrid"></div>
+
+    <div class="fld">
+      <label>القسم</label>
+      <div class="chips wrap" id="secChips"></div>
+    </div>
+    <div class="fld">
+      <label>اسم المنتج</label>
+      <input id="edName" type="text" placeholder="مثال: بيجامة فيونكة كاروهات">
+    </div>
+    <div class="fld">
+      <label>السعر (ج.م)</label>
+      <input id="edPrice" type="number" inputmode="numeric" placeholder="600" dir="ltr" style="text-align:right">
+    </div>
+    <div class="fld">
+      <label>الوصف</label>
+      <textarea id="edDesc" placeholder="قطعتين: بلوزة وبنطلون..."></textarea>
+    </div>
+
+    <div class="fld">
+      <label>الألوان — اختار لون عشان تعدّل صوره</label>
+      <div class="chips wrap" id="colorChips"></div>
+      <div class="newcolor">
+        <input id="newColorIn" type="text" placeholder="اسم لون جديد (مثال: أخضر زيتي)">
+        <button id="addColorBtn" type="button">+ إضافة</button>
+      </div>
+    </div>
+
+    <div class="fld">
+      <label>المقاس</label>
+      <input id="edSize" type="text" value="ون سايز">
+    </div>
+
+    <div class="switch">
+      <div>
+        <div class="t">نفاذ الكمية</div>
+        <div class="s">المنتج يفضل ظاهر في الموقع بس من غير طلب</div>
+      </div>
+      <button class="sw" id="soldSw" aria-label="نفاذ الكمية"></button>
+    </div>
+  </div>
+  <div class="ebar">
+    <button class="del" id="delBtn" aria-label="حذف المنتج">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+    </button>
+    <button class="save" id="saveBtn">حفظ المنتج</button>
+  </div>
+</section>
+
+<!-- ===================== إعدادات ===================== -->
+<section id="settings" class="scr">
+  <div class="top" style="position:static;background:none;border:0;padding:16px 0 0">
+    <h1 style="font-size:24px">الإعدادات</h1>
+  </div>
+  <div class="setcard">
+    <h3>الريبو</h3>
+    <div class="kv"><span>المستخدم</span><span id="setOwner">—</span></div>
+    <div class="kv"><span>الريبو</span><span id="setRepo">—</span></div>
+    <div class="kv"><span>آخر تحديث للمنتجات</span><span id="setUpdated">—</span></div>
+  </div>
+  <div class="setcard">
+    <h3>الموقع</h3>
+    <p>بعد كل حفظ، التعديل بيظهر على الموقع خلال دقيقة تقريبًا. لو لسه زي ما هو، اعمل تحديث للصفحة.</p>
+    <button class="btn-ghost" id="openSite" style="margin-top:12px">افتح الموقع</button>
+  </div>
+  <div class="setcard">
+    <h3>الحساب</h3>
+    <p>التوكن محفوظ على الجهاز ده بس. لو خرجت هتحتاج تلصقه تاني.</p>
+    <button class="btn-ghost" id="logoutBtn" style="margin-top:12px">تسجيل خروج</button>
+  </div>
+</section>
+
+<div class="tabbar" id="tabbar">
+  <button data-tab="products" class="on">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></svg>
+    المنتجات
+  </button>
+  <button data-tab="settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7 4.9 19.1M19.1 4.9l-1.4 1.4"/></svg>
+    الإعدادات
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="busy" id="busy"><div class="spin"></div><div class="t" id="busyTxt">بيتحفظ…</div></div>
+<input type="file" id="fileIn" accept="image/*" multiple style="display:none">
+
+<script>
+/* ============================================================
+   لوحة تحكم ليل — بتقرا وتكتب على GitHub مباشرة
+   ============================================================ */
+const API = "https://api.github.com";
+const LS = "leel-admin-v1";
+const DATA_PATH = "data/products.json";
+
+let cfg = null;            // {owner, repo, branch, token}
+let data = null;           // {sections, products, ...}
+let sha = null;            // sha بتاع data/products.json
+let pending = {};          // path -> base64 (صور لسه ما اترفعتش)
+let localCache = {};       // path -> base64 (صور اترفعت — للعرض بس)
+let draft = null;          // المنتج اللي بيتعدل
+let draftIsNew = false;
+let draftColor = 0;
+let listFilter = "all";
+let listQuery = "";
+
+const $ = (id) => document.getElementById(id);
+const money = (n) => Number(n || 0).toLocaleString("en-US") + " ج.م";
+
+function toast(msg, isErr) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.toggle("err", !!isErr);
+  t.classList.add("on");
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => t.classList.remove("on"), 3200);
+}
+function busy(on, txt) {
+  $("busyTxt").textContent = txt || "بيتحفظ…";
+  $("busy").classList.toggle("on", !!on);
+}
+function show(id) {
+  ["login", "products", "editor", "settings"].forEach((k) => $(k).classList.toggle("on", k === id));
+  $("tabbar").style.display = (id === "products" || id === "settings") ? "flex" : "none";
+  document.querySelectorAll("#tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.tab === id));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- GitHub ---------- */
+function headers() {
+  return {
+    Authorization: "Bearer " + cfg.token,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+}
+const b64encodeUtf8 = (str) => {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+};
+const b64decodeUtf8 = (b64) => {
+  const bin = atob(b64.replace(/\s/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+};
+
+async function ghGetFile(path) {
+  const url = `${API}/repos/${cfg.owner}/${cfg.repo}/contents/${path}?ref=${cfg.branch}&t=${Date.now()}`;
+  const r = await fetch(url, { headers: headers(), cache: "no-store" });
+  if (r.status === 404) return { missing: true, res: r };
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return { json: await r.json(), res: r };
+}
+async function ghPutFile(path, contentB64, message, fileSha) {
+  const body = { message, content: contentB64, branch: cfg.branch };
+  if (fileSha) body.sha = fileSha;
+  const r = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
+    method: "PUT",
+    headers: Object.assign({ "Content-Type": "application/json" }, headers()),
+    body: JSON.stringify(body)
+  });
+  return r;
+}
+
+/* ---------- تحميل البيانات ---------- */
+async function loadData() {
+  const out = await ghGetFile(DATA_PATH);
+  if (out.missing) {
+    data = {
+      brand: "ليل", currency: "ج.م", updatedAt: new Date().toISOString(),
+      sections: [
+        { id: "pajamas", ar: "بيجامات", sub: "أطقم وبيجامات البيت", en: "PAJAMAS" },
+        { id: "lingerie", ar: "لانجيري", sub: "قطع ناعمة للبيت", en: "LINGERIE" },
+        { id: "mugs", ar: "مجات وفوت وير", sub: "مجات وشبشب وحاجات البيت", en: "MUGS & FOOTWEAR" }
+      ],
+      products: []
+    };
+    sha = null;
+    return;
+  }
+  sha = out.json.sha;
+  data = JSON.parse(b64decodeUtf8(out.json.content));
+  if (!Array.isArray(data.products)) data.products = [];
+  if (!Array.isArray(data.sections) || !data.sections.length) {
+    data.sections = [{ id: "pajamas", ar: "بيجامات", sub: "", en: "PAJAMAS" }];
+  }
+}
+
+/* ---------- الدخول ---------- */
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const owner = $("inOwner").value.trim();
+  const repo = $("inRepo").value.trim() || "leel-store";
+  const token = $("inToken").value.trim();
+  if (!owner || !token) { toast("اكتب اسم المستخدم والتوكن", true); return; }
+  cfg = { owner, repo, branch: "main", token };
+  $("loginBtn").disabled = true;
+  busy(true, "بنتأكد من البيانات…");
+  try {
+    await loadData();
+    localStorage.setItem(LS, JSON.stringify(cfg));
+    busy(false);
+    show("products");
+    renderList();
+    toast("أهلاً بيك في لوحة التحكم");
+  } catch (err) {
+    busy(false);
+    const msg = String(err.message || "");
+    if (msg.indexOf("401") > -1) toast("التوكن غلط أو مش عنده صلاحية على الريبو", true);
+    else if (msg.indexOf("404") > -1) toast("مش لاقي الريبو — راجع اسم المستخدم واسم الريبو", true);
+    else if (msg.indexOf("403") > -1) toast("GitHub رافض الطلب — جرب تاني بعد شوية", true);
+    else toast("مش عارف أوصل للريبو: " + msg, true);
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+});
+
+/* ---------- القائمة ---------- */
+function statusOf(p) { return p.soldOut ? "out" : "live"; }
+function countOf(p) {
+  const imgs = (p.colors || []).reduce((n, c) => n + (c.images || []).length, 0);
+  return imgs;
+}
+function secName(id) {
+  const s = (data.sections || []).find((x) => x.id === id);
+  return s ? s.ar : "";
+}
+function thumbOf(p) {
+  const c = (p.colors || [])[0];
+  const img = c && (c.images || [])[0];
+  return img ? imgUrl(img) : "img/logo.png";
+}
+function imgUrl(path) {
+  const b64 = localCache[path] || pending[path];
+  return b64 ? "data:image/jpeg;base64," + b64 : path;
+}
+
+function renderList() {
+  const all = data.products || [];
+  const live = all.filter((p) => !p.soldOut).length;
+  const out = all.filter((p) => p.soldOut).length;
+  $("listCount").textContent = `${all.length} منتجات · ${live} ظاهرين` + (out ? ` · ${out} نافذ` : "");
+  document.querySelectorAll("#filterChips .chip").forEach((b) => {
+    const f = b.dataset.f;
+    const n = f === "all" ? all.length : f === "live" ? live : out;
+    b.textContent = (f === "all" ? "الكل" : f === "live" ? "ظاهر" : "نفاذ الكمية") + " " + n;
+    b.classList.toggle("on", f === listFilter);
+  });
+
+  let rows = all.slice();
+  if (listFilter === "live") rows = rows.filter((p) => !p.soldOut);
+  if (listFilter === "out") rows = rows.filter((p) => p.soldOut);
+  const q = listQuery.trim();
+  if (q) rows = rows.filter((p) => (p.ar || "").indexOf(q) > -1);
+
+  if (!rows.length) {
+    $("list").innerHTML = `<div class="empty-list">${all.length ? "مفيش منتج بالاسم ده" : "لسه مفيش منتجات — ابدأ بزرار «+ منتج جديد»"}</div>`;
+    return;
+  }
+  $("list").innerHTML = rows.map((p) => {
+    const i = all.indexOf(p);
+    const colors = (p.colors || []).length;
+    return `<div class="prow">
+      <div class="th"><img src="${thumbOf(p)}" alt=""></div>
+      <div class="info">
+        <div class="nm">${p.ar || "بدون اسم"}</div>
+        <div class="pr">${money(p.price)}</div>
+        <div class="meta">${secName(p.section) || "بدون قسم"} · ${colors} ${colors === 1 ? "لون" : "ألوان"} · ${countOf(p)} صور</div>
+        <span class="status ${statusOf(p)}">${p.soldOut ? "نفاذ الكمية" : "ظاهر في الموقع"}</span>
+      </div>
+      <div class="acts">
+        <button class="ib" data-edit="${i}" aria-label="تعديل">
+          <svg viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>
+        </button>
+        <button class="ib del" data-del="${i}" aria-label="حذف">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+        </button>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("list").querySelectorAll("[data-edit]").forEach((b) => {
+    b.onclick = () => openEditor(+b.dataset.edit);
+  });
+  $("list").querySelectorAll("[data-del]").forEach((b) => {
+    b.onclick = () => deleteProduct(+b.dataset.del);
+  });
+}
+
+/* ---------- المحرر ---------- */
+function blankProduct() {
+  return {
+    id: "p-" + Date.now().toString(36),
+    ar: "", tag: "", section: (data.sections[0] || {}).id || "pajamas",
+    price: 0, soldOut: false, desc: "",
+    specs: [["المقاس", "ون سايز"], ["يناسب", "80–85 كجم · طول 170"]],
+    colors: [{ name: "اللون الأساسي", images: [] }]
+  };
+}
+
+function openEditor(index) {
+  draftIsNew = index === null || index === undefined;
+  draft = draftIsNew ? blankProduct() : JSON.parse(JSON.stringify(data.products[index]));
+  draft._index = draftIsNew ? -1 : index;
+  if (!draft.colors || !draft.colors.length) draft.colors = [{ name: "اللون الأساسي", images: [] }];
+  draftColor = 0;
+  $("edTitle").textContent = draftIsNew ? "إضافة منتج" : "تعديل منتج";
+  $("delBtn").style.display = draftIsNew ? "none" : "flex";
+  $("edName").value = draft.ar || "";
+  $("edPrice").value = draft.price || "";
+  $("edDesc").value = draft.desc || "";
+  const sz = (draft.specs || []).find((s) => s[0] === "المقاس");
+  $("edSize").value = sz ? sz[1] : "ون سايز";
+  $("soldSw").classList.toggle("on", !!draft.soldOut);
+  renderSecChips();
+  renderColorChips();
+  renderImgGrid();
+  show("editor");
+}
+
+function renderSecChips() {
+  $("secChips").innerHTML = (data.sections || []).map((s) =>
+    `<button class="chip${s.id === draft.section ? " on" : ""}" data-sec="${s.id}">${s.ar}</button>`
+  ).join("");
+  $("secChips").querySelectorAll("[data-sec]").forEach((b) => {
+    b.onclick = () => { draft.section = b.dataset.sec; renderSecChips(); };
+  });
+}
+
+function renderColorChips() {
+  $("colorChips").innerHTML = draft.colors.map((c, i) => {
+    const n = (c.images || []).length;
+    return `<button class="chip${i === draftColor ? " on" : ""}" data-c="${i}">${c.name} (${n})${draft.colors.length > 1 ? '<span class="x" data-rmc="' + i + '">✕</span>' : ""}</button>`;
+  }).join("") + `<button class="chip dash" data-newc="1">+ لون جديد</button>`;
+  $("colorChips").querySelectorAll("[data-c]").forEach((b) => {
+    b.onclick = (e) => {
+      if (e.target.dataset.rmc !== undefined) {
+        const i = +e.target.dataset.rmc;
+        if (!confirm("تحذف اللون «" + draft.colors[i].name + "» وصوره؟")) return;
+        draft.colors.splice(i, 1);
+        draftColor = 0;
+        renderColorChips(); renderImgGrid();
+        return;
+      }
+      draftColor = +b.dataset.c;
+      renderColorChips(); renderImgGrid();
+    };
+  });
+  const nb = $("colorChips").querySelector("[data-newc]");
+  if (nb) nb.onclick = () => { const el = $("newColorIn"); el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); };
+}
+
+function renderImgGrid() {
+  const col = draft.colors[draftColor];
+  const imgs = col.images || [];
+  const cells = imgs.map((path, i) => `
+    <div class="imgbox${i === 0 ? " main" : ""}">
+      <img src="${imgUrl(path)}" alt="">
+      ${i === 0 ? '<span class="star">★ الرئيسية</span>' : `<button class="star set" data-main="${i}">★ خليها رئيسية</button>`}
+      <button class="rm" data-rm="${i}" aria-label="مسح">✕</button>
+    </div>`).join("");
+  $("imgGrid").innerHTML = cells + `<button class="imgbox add" id="addImg"><b>+</b>أضف صورة</button>`;
+  $("imgGrid").querySelectorAll("[data-rm]").forEach((b) => {
+    b.onclick = () => {
+      const i = +b.dataset.rm;
+      col.images.splice(i, 1);
+      renderColorChips(); renderImgGrid();
+    };
+  });
+  $("imgGrid").querySelectorAll("[data-main]").forEach((b) => {
+    b.onclick = () => {
+      const i = +b.dataset.main;
+      const [x] = col.images.splice(i, 1);
+      col.images.unshift(x);
+      renderImgGrid();
+    };
+  });
+  $("addImg").onclick = () => $("fileIn").click();
+}
+
+/* ضغط الصور قبل الرفع */
+function compressImage(file, maxSide) {
+  const max = maxSide || 1000;
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = img.naturalWidth, h = img.naturalHeight;
+      const sc = Math.min(1, max / Math.max(w, h));
+      w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      resolve(c.toDataURL("image/jpeg", 0.82).split(",")[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("صورة غير صالحة")); };
+    img.src = url;
+  });
+}
+
+$("fileIn").addEventListener("change", async (e) => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  busy(true, "بنجهز الصور…");
+  const col = draft.colors[draftColor];
+  let i = 0;
+  for (const f of files) {
+    try {
+      const b64 = await compressImage(f);
+      const path = `img/${draft.id}-${Date.now().toString(36)}-${i++}.jpg`;
+      pending[path] = b64;
+      col.images.push(path);
+    } catch (err) { toast("صورة مش اترفعت: " + f.name, true); }
+  }
+  busy(false);
+  e.target.value = "";
+  renderColorChips(); renderImgGrid();
+});
+
+/* ---------- الحفظ ---------- */
+async function uploadPending(paths) {
+  for (const p of paths) {
+    if (!pending[p]) continue;
+    const r = await ghPutFile(p, pending[p], "إضافة صورة منتج");
+    if (!r.ok) {
+      const t = await r.text();
+      throw new Error("رفع الصورة فشل (" + r.status + ") " + t.slice(0, 120));
+    }
+    localCache[p] = pending[p];
+    delete pending[p];
+  }
+}
+
+async function commitData() {
+  data.updatedAt = new Date().toISOString();
+  const json = JSON.stringify(data, null, 2);
+  let r = await ghPutFile(DATA_PATH, b64encodeUtf8(json), "تحديث المنتجات من لوحة التحكم", sha);
+  if (r.status === 409 || r.status === 422) {
+    const again = await ghGetFile(DATA_PATH);
+    if (again.json) sha = again.json.sha;
+    r = await ghPutFile(DATA_PATH, b64encodeUtf8(json), "تحديث المنتجات من لوحة التحكم", sha);
+  }
+  if (!r.ok) {
+    const t = await r.text();
+    throw new Error("الحفظ فشل (" + r.status + ") " + t.slice(0, 140));
+  }
+  const out = await r.json();
+  sha = out.content && out.content.sha ? out.content.sha : sha;
+}
+
+async function saveDraft() {
+  const name = $("edName").value.trim();
+  const price = +$("edPrice").value;
+  if (!name) { toast("اكتب اسم المنتج", true); return; }
+  if (!price || price < 1) { toast("اكتب سعر صحيح", true); return; }
+  const firstCol = draft.colors[0];
+  if (!firstCol || !(firstCol.images || []).length) { toast("لازم صورة واحدة على الأقل", true); return; }
+
+  draft.ar = name;
+  draft.price = price;
+  draft.desc = $("edDesc").value.trim();
+  draft.soldOut = $("soldSw").classList.contains("on");
+  const size = $("edSize").value.trim() || "ون سايز";
+  const specs = (draft.specs || []).filter((s) => s[0] !== "المقاس");
+  specs.unshift(["المقاس", size]);
+  draft.specs = specs;
+  delete draft._index;
+
+  const idx = draftIsNew ? -1 : data.products.findIndex((p) => p.id === draft.id);
+  if (idx > -1) data.products[idx] = draft;
+  else data.products.push(draft);
+
+  busy(true, "بيرفع الصور…");
+  try {
+    const paths = [];
+    draft.colors.forEach((c) => (c.images || []).forEach((p) => { if (pending[p]) paths.push(p); }));
+    await uploadPending(paths);
+    busy(true, "بيحفظ على الموقع…");
+    await commitData();
+    busy(false);
+    toast("اتحفظ ✓ — هيظهر على الموقع خلال دقيقة");
+    show("products");
+    renderList();
+  } catch (err) {
+    busy(false);
+    toast(err.message || "مش عارف يحفظ", true);
+  }
+}
+
+async function deleteProduct(index) {
+  const p = data.products[index];
+  if (!confirm("تحذف «" + (p.ar || "المنتج") + "» من الموقع؟")) return;
+  const backup = data.products.slice();
+  data.products.splice(index, 1);
+  busy(true, "بيحذف…");
+  try {
+    await commitData();
+    busy(false);
+    toast("اتحذف من الموقع ✓");
+    renderList();
+  } catch (err) {
+    data.products = backup;
+    busy(false);
+    toast(err.message || "الحذف فشل", true);
+  }
+}
+
+/* ---------- ربط باقي الأحداث ---------- */
+$("newBtn").onclick = () => openEditor(null);
+$("backBtn").onclick = () => { show("products"); renderList(); };
+$("saveBtn").onclick = saveDraft;
+$("delBtn").onclick = () => { if (!draftIsNew) deleteProduct(draft._index); };
+$("soldSw").onclick = () => $("soldSw").classList.toggle("on");
+$("addColorBtn").onclick = () => {
+  const v = $("newColorIn").value.trim();
+  if (!v) { toast("اكتب اسم اللون الأول", true); return; }
+  if (draft.colors.some((c) => c.name === v)) { toast("اللون ده موجود بالفعل", true); return; }
+  draft.colors.push({ name: v, images: [] });
+  draftColor = draft.colors.length - 1;
+  $("newColorIn").value = "";
+  renderColorChips(); renderImgGrid();
+  toast("اتضاف اللون «" + v + "» — ضيف صوره دلوقتي");
+};
+$("searchIn").addEventListener("input", (e) => { listQuery = e.target.value; renderList(); });
+$("filterChips").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-f]");
+  if (!b) return;
+  listFilter = b.dataset.f;
+  renderList();
+});
+document.querySelectorAll("#tabbar button").forEach((b) => {
+  b.onclick = () => {
+    if (b.dataset.tab === "settings") { fillSettings(); show("settings"); }
+    else { show("products"); renderList(); }
+  };
+});
+function fillSettings() {
+  if (!cfg) return;
+  $("setOwner").textContent = cfg.owner;
+  $("setRepo").textContent = cfg.repo;
+  const d = data && data.updatedAt ? new Date(data.updatedAt) : null;
+  $("setUpdated").textContent = d && !isNaN(d) ? d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" }) : "—";
+}
+$("openSite").onclick = () => window.open("./", "_blank");
+$("logoutBtn").onclick = () => {
+  if (!confirm("تسجيل خروج؟ هتحتاج تلصق التوكن تاني.")) return;
+  localStorage.removeItem(LS);
+  cfg = null; data = null; sha = null; pending = {};
+  $("inToken").value = "";
+  show("login");
+};
+
+/* ---------- التشغيل ---------- */
+(async function boot() {
+  const saved = localStorage.getItem(LS);
+  if (saved) {
+    try {
+      cfg = JSON.parse(saved);
+      busy(true, "بنفتح اللوحة…");
+      await loadData();
+      busy(false);
+      show("products");
+      renderList();
+      return;
+    } catch (err) {
+      busy(false);
+      cfg = null;
+      localStorage.removeItem(LS);
+    }
+  }
+  show("login");
+  if (saved) toast("محتاج تدخل تاني — التوكن أو الريبو اتغير", true);
+})();
+</script>
+</body>
+</html>
