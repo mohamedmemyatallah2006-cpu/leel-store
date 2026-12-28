@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-28T16:10:34.961Z",
+  "updatedAt": "2026-12-28T16:13:43.399Z",
   "sections": [
     {
       "id": "pajamas",
@@ -390,6 +390,38 @@
             "img/p-my7h17fx-my7h1m1y-2.jpg",
             "img/p-my7h17fx-my7h1ma1-3.jpg",
             "img/p-my7h17fx-my7h1mpp-5.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-my7h4nmb",
+      "ar": "فوت وير",
+      "tag": "",
+      "section": "mugs",
+      "price": 500,
+      "soldOut": false,
+      "desc": "٤ ألوان مُبهجييييين جدا جدا حقيقي اللهم بارك خطييييييير فرو كثيف مستورد شياكه بتطعيم هاند ميد فيونكات وجوبير خطييييير",
+      "specs": [
+        [
+          "المقاس",
+          "37_41"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-my7h4nmb-my7h7ts8-0.jpg",
+            "img/p-my7h4nmb-my7h7tzg-1.jpg",
+            "img/p-my7h4nmb-my7h7u70-2.jpg",
+            "img/p-my7h4nmb-my7h7ufh-3.jpg",
+            "img/p-my7h4nmb-my7h7umy-4.jpg",
+            "img/p-my7h4nmb-my7h7uuy-5.jpg"
           ]
         }
       ]
