@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-30T21:17:26.490Z",
+  "updatedAt": "2026-12-30T21:18:55.123Z",
   "sections": [
     {
       "id": "pajamas",
@@ -1021,6 +1021,41 @@
             "img/p-myamwu94-myamx5rs-6.jpg",
             "img/p-myamwu94-myamx607-7.jpg",
             "img/p-myamwu94-myamx6d8-8.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-myamzj5o",
+      "ar": "جيب سويدي بيرجندي",
+      "tag": "",
+      "section": "pajamas",
+      "price": 550,
+      "soldOut": false,
+      "desc": "جيب سويدي باللون البرجندي العظيم كلها زراير كبس من نفس الخامه الفخمه كمر امامي واستك من الضهر بكسر كده من كل جنب شيك شياكه لا توصف كلوشها كبير تنفيذها عظيم اوي اوي ..'",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-myamzj5o-myamzq9n-0.jpg",
+            "img/p-myamzj5o-myamzqg0-1.jpg",
+            "img/p-myamzj5o-myamzqlz-2.jpg",
+            "img/p-myamzj5o-myamzqrx-3.jpg",
+            "img/p-myamzj5o-myamzqyg-4.jpg",
+            "img/p-myamzj5o-myamzr4k-5.jpg",
+            "img/p-myamzj5o-myamzrba-6.jpg",
+            "img/p-myamzj5o-myamzrlz-7.jpg",
+            "img/p-myamzj5o-myamzrs5-8.jpg"
           ]
         }
       ]
