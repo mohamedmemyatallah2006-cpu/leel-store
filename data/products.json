@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-30T17:44:26.021Z",
+  "updatedAt": "2026-12-30T20:50:42.263Z",
   "sections": [
     {
       "id": "pajamas",
@@ -654,6 +654,42 @@
             "img/p-myaf8769-myaf9ymq-3.jpg",
             "img/p-myaf8769-myaf9ysa-4.jpg",
             "img/p-myaf8769-myaf9yxy-5.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-myalxpph",
+      "ar": "عباية أوفر سايز بشال منفصل",
+      "tag": "",
+      "section": "pajamas",
+      "price": 650,
+      "soldOut": false,
+      "desc": "الموديل 💭 عبايه اوفر سايز بشال منفصل خطيررررررر وأكمام كم واسسسع دبل بتتنيها براحتك \n\nالخامه 💭 العبايه ماجيك مستورده مبطن بالكامل الشال والكم همر مطبوع شتوي بملمس الشمواه الخطير \n\nالمقاس 💭 ون سايز ل 80.85 ك مرتاح \nتلبس  ل طول 170 سم\n\nعرض الشال ٦٨ سم صافي\nطول الشال 175  سم صافي",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-myalxpph-myaly2f9-0.jpg",
+            "img/p-myalxpph-myaly2lc-1.jpg",
+            "img/p-myalxpph-myaly2rm-2.jpg",
+            "img/p-myalxpph-myaly2y7-3.jpg",
+            "img/p-myalxpph-myaly34f-4.jpg",
+            "img/p-myalxpph-myaly3ba-5.jpg",
+            "img/p-myalxpph-myaly3m8-6.jpg",
+            "img/p-myalxpph-myaly408-7.jpg",
+            "img/p-myalxpph-myalyq6r-0.jpg",
+            "img/p-myalxpph-myalyqcp-1.jpg"
           ]
         }
       ]
