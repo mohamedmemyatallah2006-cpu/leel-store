@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-30T21:01:19.759Z",
+  "updatedAt": "2026-12-30T21:03:52.194Z",
   "sections": [
     {
       "id": "pajamas",
@@ -824,6 +824,39 @@
             "img/p-myambdol-myamcftn-3.jpg",
             "img/p-myambdol-myamcfz5-4.jpg",
             "img/p-myambdol-myamcg5a-5.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-myamfn0m",
+      "ar": "ترانش كوت جبردين",
+      "tag": "",
+      "section": "pajamas",
+      "price": 780,
+      "soldOut": false,
+      "desc": "4 الوان لأشيك ديزاين لترنش كوت جبردين مبطن بالكامل من الداخل ستان الجزء الي فوق والنص الي تحته كله مبطن مقلم بوبلين وكمان الكم مطعم بمقلم بوبلين فيه تفاصيل كتير اوي وشغل زراير شيك جدا ومعاه طبعا حزام منفصل مفتوح كده من الجنبين بجد مهما اوصفلكم. ف اللبس شيييييييك اوي اوي وبيتنسق بسهوله جدا وهنطلع معاكي قطعه عمليه وشيك جدا جدا وتنفيذنا فيها حقيقي معددددي تسلم الأيادي والله 🥹🖤",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-myamfn0m-myamg944-0.jpg",
+            "img/p-myamfn0m-myamg9g0-1.jpg",
+            "img/p-myamfn0m-myamg9ql-2.jpg",
+            "img/p-myamfn0m-myamg9y2-3.jpg",
+            "img/p-myamfn0m-myamgacr-4.jpg",
+            "img/p-myamfn0m-myamgaot-5.jpg",
+            "img/p-myamfn0m-myamgb1m-6.jpg"
           ]
         }
       ]
