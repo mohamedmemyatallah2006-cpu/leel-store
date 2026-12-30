@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-30T21:10:44.274Z",
+  "updatedAt": "2026-12-30T21:15:37.112Z",
   "sections": [
     {
       "id": "pajamas",
@@ -952,6 +952,40 @@
             "img/p-myamnvcx-myamod54-4.jpg",
             "img/p-myamnvcx-myamodjq-5.jpg",
             "img/p-myamnvcx-myamodx1-6.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-myamu1je",
+      "ar": "لونج كون دريس",
+      "tag": "",
+      "section": "pajamas",
+      "price": 850,
+      "soldOut": false,
+      "desc": "الموديل 💭 لونج كوت دريس دبل كلوووووش كم جوبير مطرز وبحزام من الضهر لتجسيم الوسط  \n\nالخامه 💭 شمواه سويدي فخم جداااا\nالمقاس 💭 ون سايز ل 85.90 ك مرتاح \nيلبس لطول 170 سم \n\nتنبيه وملحوووووظه :الدريس د بحزام لتجسيم الوسط من الضهر بس هو تلبيسه كبير يلبس ل ٨٥ ك مرتاح فعشان يطلع معانا بنفس الشكل كده لازم لازم يتجسم على مقاسك عشان يكون مظبوط وفورمال كده 👌\n\nمعانا ب 3 الوان اشيك وأجمل من بعض",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-myamu1je-myamufym-2.jpg",
+            "img/p-myamu1je-myamufi7-0.jpg",
+            "img/p-myamu1je-myamufs7-1.jpg",
+            "img/p-myamu1je-myamug5g-3.jpg",
+            "img/p-myamu1je-myamugdo-4.jpg",
+            "img/p-myamu1je-myamugmk-5.jpg",
+            "img/p-myamu1je-myamuh35-6.jpg",
+            "img/p-myamu1je-myamuhgn-7.jpg"
           ]
         }
       ]
