@@ -1,7 +1,7 @@
 {
   "brand": "ليل",
   "currency": "ج.م",
-  "updatedAt": "2026-12-30T20:56:48.683Z",
+  "updatedAt": "2026-12-30T20:59:07.246Z",
   "sections": [
     {
       "id": "pajamas",
@@ -754,6 +754,44 @@
             "img/p-myam5xs0-myam66m7-2.jpg",
             "img/p-myam5xs0-myam66sz-3.jpg",
             "img/p-myam5xs0-myam66zg-4.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-myam8moj",
+      "ar": "دريس زراير كبس",
+      "tag": "",
+      "section": "pajamas",
+      "price": 650,
+      "soldOut": false,
+      "desc": "الموديل 💭 دريس زراير كبس من أوله لاخره فرونسات من كل جنب نازل بكلوش وكروسات من الضهر تشد الوسط \n\nالخامه 💭 قطيفه مضلعه أنا مش هوصف فيها أنا هسيبكم حقيقي السنه دي تتفاجئوا بيها لان اقسم بالله  قعدنا شهر ونص  كامل  على ما عرفنا نجيب الخامه دي بالذات ولما تستلموهاااا هتعرفوا ليه\n\nالمقاس 💭 ون سايز ل 80.85 ك مرتاح\nيلبس لطول 170 سم",
+      "specs": [
+        [
+          "المقاس",
+          "ون سايز"
+        ],
+        [
+          "يناسب",
+          "80–85 كجم · طول 170"
+        ]
+      ],
+      "colors": [
+        {
+          "name": "اللون الأساسي",
+          "images": [
+            "img/p-myam8moj-myam940l-10.jpg",
+            "img/p-myam8moj-myam917f-0.jpg",
+            "img/p-myam8moj-myam91h6-1.jpg",
+            "img/p-myam8moj-myam91qk-2.jpg",
+            "img/p-myam8moj-myam9214-3.jpg",
+            "img/p-myam8moj-myam92bx-4.jpg",
+            "img/p-myam8moj-myam92jq-5.jpg",
+            "img/p-myam8moj-myam92r8-6.jpg",
+            "img/p-myam8moj-myam938t-7.jpg",
+            "img/p-myam8moj-myam93nf-8.jpg",
+            "img/p-myam8moj-myam93u2-9.jpg",
+            "img/p-myam8moj-myam946c-11.jpg"
           ]
         }
       ]
